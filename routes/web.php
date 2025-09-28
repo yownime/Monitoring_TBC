@@ -38,6 +38,7 @@ Route::middleware('auth')->group(function () {
 	Route::get('/admin', function () { return redirect('/admin/management'); })->name('admin.dashboard');
 	Route::get('/admin/management', [AdminController::class, 'management'])->name('admin.management');
 	Route::post('/admin/management/case', [AdminController::class, 'storeCase'])->name('admin.case.store');
+	Route::get('/admin/management/case/{id}/edit', [AdminController::class, 'editCase'])->name('admin.case.edit');
 	Route::post('/admin/management/case/{id}', [AdminController::class, 'updateCase'])->name('admin.case.update');
 	Route::post('/admin/management/case/{id}/delete', [AdminController::class, 'deleteCase'])->name('admin.case.delete');
 	Route::post('/admin/management/upload', [AdminController::class, 'uploadCsv'])->name('admin.case.upload');

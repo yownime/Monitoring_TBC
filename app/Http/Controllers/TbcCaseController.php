@@ -52,19 +52,26 @@ class TbcCaseController extends Controller
 
     public function getMapData()
     {
-        $cases = TbcCase::select('patient_name', 'district', 'subdistrict', 'latitude', 'longitude', 'status', 'diagnosis_date')
-            ->get()
-            ->map(function ($case) {
-                return [
-                    'name' => $case->subdistrict,
-                    'lat' => (float) $case->latitude,
-                    'lng' => (float) $case->longitude,
-                    'cases' => 1, // For now, each record represents 1 case
-                    'status' => $case->status,
-                    'patient_name' => $case->patient_name,
-                    'diagnosis_date' => $case->diagnosis_date->format('Y-m-d')
-                ];
-            });
+        try {
+            $cases = TbcCase::select('patient_name', 'district', 'subdistrict', 'latitude', 'longitude', 'status', 'diagnosis_date')
+                ->whereNotNull('latitude')
+                ->whereNotNull('longitude')
+                ->get()
+                ->map(function ($case) {
+                    return [
+                        'name' => $case->subdistrict,
+                        'lat' => (float) $case->latitude,
+                        'lng' => (float) $case->longitude,
+                        'cases' => 1, // For now, each record represents 1 case
+                        'status' => $case->status,
+                        'patient_name' => $case->patient_name,
+                        'diagnosis_date' => $case->diagnosis_date ? $case->diagnosis_date->format('Y-m-d') : null
+                    ];
+                });
+        } catch (\Exception $e) {
+            \Log::error('Error in getMapData: ' . $e->getMessage());
+            return response()->json(['error' => 'Failed to load map data'], 500);
+        }
 
         return response()->json($cases)
             ->header('Access-Control-Allow-Origin', '*')

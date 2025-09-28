@@ -9,61 +9,72 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
         * { font-family: 'Inter', sans-serif; }
-        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .brand-gradient { background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%); }
+        .btn-blue { background: linear-gradient(135deg, #1e40af, #3b82f6); box-shadow: 0 10px 24px rgba(30,64,175,0.25); }
+        .btn-blue:hover { filter: brightness(1.05); }
         .card-hover { transition: all 0.3s ease; }
-        .card-hover:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+        .card-hover:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(2,6,23,0.1); }
+        .hero-side { background:
+            linear-gradient(135deg, rgba(30, 64, 175, 0.75) 0%, rgba(59, 130, 246, 0.6) 50%, rgba(96, 165, 250, 0.6) 100%),
+            url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Kantor_Bupati_Aceh_Utara.jpg/1200px-Kantor_Bupati_Aceh_Utara.jpg');
+            background-size: cover; background-position: center; }
+        /* Floating center title */
+        .center-float {
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        }
+        .glass-card {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 20px 60px rgba(2,6,23,0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 1rem 1.25rem;
+        }
+        .float-anim { animation: floatY 6s ease-in-out infinite; }
+        @keyframes floatY { 0%,100%{ transform: translateY(0)} 50%{ transform: translateY(-12px)} }
     </style>
     </head>
 <body class="bg-gray-50 min-h-screen">
-    <!-- Navigation -->
-    <nav class="gradient-bg shadow-lg">
+    <!-- Top Bar -->
+    <nav class="brand-gradient shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
-                <div class="flex items-center">
-                    <div class="flex-shrink-0">
-                        <h1 class="text-2xl font-bold text-white">
-                            <i class="fas fa-chart-line mr-2"></i>TBC Monitor
-                        </h1>
+                <div class="flex items-center gap-3 text-white">
+                    <div class="w-10 h-10 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center">
+                        <!-- Lung logo -->
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-white">
+                            <path d="M12 2C8.5 2 6 4.5 6 8c0 2.5 1.5 4.5 3 6l3 3 3-3c1.5-1.5 3-3.5 3-6 0-3.5-2.5-6-6-6z" fill="currentColor"/>
+                            <path d="M9 8h6M12 5v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
                     </div>
+                    <span class="font-extrabold text-lg tracking-wide">TBC Health Monitor</span>
                 </div>
-                <div class="flex items-center space-x-4">
-                    <a href="/dashboard" class="text-white hover:text-gray-200 transition-colors">
-                        <i class="fas fa-chart-bar mr-1"></i> Dashboard
-                    </a>
-                    <a href="/admin" class="text-white hover:text-gray-200 transition-colors">
-                        <i class="fas fa-cog mr-1"></i> Manajemen Data
-                    </a>
+                <div class="hidden sm:flex items-center space-x-4 text-white/90">
+                    
+                    <a href="/dashboard" class="hover:text-white transition">Dashboard</a>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- Login Section -->
-    <section class="py-16 relative overflow-hidden">
-        <!-- Decorative blobs -->
-        <div class="pointer-events-none absolute inset-0 -z-10">
-            <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full blur-3xl opacity-20"
-                 style="background: radial-gradient(closest-side, #667eea, transparent)"></div>
-            <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full blur-3xl opacity-20"
-                 style="background: radial-gradient(closest-side, #764ba2, transparent)"></div>
-        </div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Card with gradient ring and subtle glow -->
-            <div class="max-w-md mx-auto p-[2px] rounded-3xl"
-                 style="background: linear-gradient(135deg, rgba(102,126,234,0.6), rgba(118,75,162,0.6)); box-shadow: 0 20px 60px rgba(102,126,234,0.15), 0 12px 30px rgba(118,75,162,0.12);">
-                <div class="bg-white rounded-3xl p-8 sm:p-10 card-hover relative overflow-hidden">
-                    <!-- Accent corner -->
-                    <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full opacity-10"
-                         style="background: radial-gradient(closest-side, #667eea, transparent)"></div>
-
-                    <div class="text-center mb-7">
-                        <div class="mx-auto w-12 h-12 rounded-xl flex items-center justify-center text-white mb-4"
-                             style="background: linear-gradient(135deg, #667eea, #764ba2); box-shadow: 0 8px 20px rgba(118,75,162,0.35);">
-                            <i class="fas fa-lock"></i>
+    <!-- Split Layout -->
+    <section class="relative">
+        <div class="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
+            <!-- Left: Form (full half) -->
+            <div class="bg-white flex items-center p-8 lg:p-16">
+                <div class="w-full max-w-xl">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-10 h-10 rounded-xl brand-gradient flex items-center justify-center text-white">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C8.5 2 6 4.5 6 8c0 2.5 1.5 4.5 3 6l3 3 3-3c1.5-1.5 3-3.5 3-6 0-3.5-2.5-6-6-6z" fill="currentColor"/>
+                                <path d="M9 8h6M12 5v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
                         </div>
-                        <h2 class="text-2xl font-extrabold text-gray-900 tracking-tight">Masuk ke Akun Anda</h2>
-                        <p class="text-gray-500 mt-1">Kelola data TBC dengan aman</p>
+                        <div>
+                            <h2 class="text-3xl font-extrabold text-slate-900">Masuk ke Akun Anda</h2>
+                            <p class="text-slate-500">Kelola data TBC dengan aman</p>
+                        </div>
                     </div>
 
                     @if ($errors->any())
@@ -76,46 +87,50 @@
                         </div>
                     @endif
 
-                    <form method="POST" action="{{ route('login.attempt') }}" class="space-y-5">
+                    <form method="POST" action="{{ route('login.attempt') }}" class="space-y-6">
                         @csrf
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">Email</label>
+                            <label class="block text-sm font-medium text-slate-700">Email</label>
                             <div class="relative mt-1">
-                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
                                     <i class="fas fa-envelope"></i>
                                 </span>
                                 <input type="email" name="email" value="{{ old('email') }}" required
-                                       class="w-full border border-gray-300 rounded-lg pl-10 pr-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                       class="w-full border border-slate-300 rounded-lg pl-10 pr-3 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                                        placeholder="you@example.com">
                             </div>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">Password</label>
+                            <label class="block text-sm font-medium text-slate-700">Password</label>
                             <div class="relative mt-1">
-                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
                                     <i class="fas fa-lock"></i>
                                 </span>
                                 <input id="password" type="password" name="password" required
-                                       class="w-full border border-gray-300 rounded-lg pl-10 pr-10 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                       class="w-full border border-slate-300 rounded-lg pl-10 pr-10 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                                        placeholder="••••••••">
                                 <button type="button" aria-label="toggle password" onclick="togglePw()"
-                                        class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600">
+                                        class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
                                     <i id="pwIcon" class="fas fa-eye"></i>
                                 </button>
                             </div>
                         </div>
 
-                        <button type="submit"
-                                class="w-full text-white py-2.5 rounded-lg transition-colors font-semibold"
-                                style="background: linear-gradient(135deg, #667eea, #764ba2); box-shadow: 0 10px 24px rgba(118,75,162,0.35);">
+                        <button type="submit" class="w-full text-white py-3 rounded-lg transition-colors font-semibold btn-blue">
                             Masuk
                         </button>
                     </form>
+                </div>
+            </div>
 
-                    <!-- <p class="text-center text-sm text-gray-600 mt-6">
-                        Belum punya akun?
-                        <a href="{{ route('register') }}" class="text-blue-600 hover:underline font-medium">Daftar</a>
-                    </p> -->
+            <!-- Right: Image with heading -->
+            <div class="relative hero-side hidden lg:block">
+                <!-- Center floating title -->
+                <div class="center-float">
+                    <div class="glass-card float-anim text-center text-white">
+                        <h3 class="text-3xl font-extrabold tracking-wide drop-shadow">Admin Monitoring TBC</h3>
+                        <p class="text-white/90">Kabupaten Aceh Utara</p>
+                    </div>
                 </div>
             </div>
         </div>

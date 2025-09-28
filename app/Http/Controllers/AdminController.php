@@ -47,6 +47,18 @@ class AdminController extends Controller
         return redirect()->route('admin.management')->with('success', 'Kasus berhasil ditambahkan.');
     }
 
+    public function editCase(int $id)
+    {
+        $case = TbcCase::findOrFail($id);
+        
+        // Format dates for frontend
+        $caseData = $case->toArray();
+        $caseData['date_of_birth'] = $case->date_of_birth ? $case->date_of_birth->format('Y-m-d') : '';
+        $caseData['diagnosis_date'] = $case->diagnosis_date ? $case->diagnosis_date->format('Y-m-d') : '';
+        
+        return response()->json($caseData);
+    }
+
     public function updateCase(Request $request, int $id)
     {
         $case = TbcCase::findOrFail($id);
